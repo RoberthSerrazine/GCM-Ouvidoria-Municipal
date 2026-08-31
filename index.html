@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Ouvidoria Municipal</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         TELA DE LOGIN
+    ========================== -->
+
+    <div
+        id="loginScreen"
+        class="login-screen"
+    >
+
+        <div class="login-card">
+
+            <div class="logo">
+                O
+            </div>
+
+            <h1>
+                Ouvidoria Municipal
+            </h1>
+
+            <p>
+                Sistema integrado de atendimento ao cidadão
+            </p>
+
+
+            <form id="loginForm">
+
+                <label for="loginUser">
+                    Usuário
+                </label>
+
+                <input
+                    type="text"
+                    id="loginUser"
+                    placeholder="Digite seu usuário"
+                    required
+                >
+
+
+                <label for="loginPassword">
+                    Senha
+                </label>
+
+                <input
+                    type="password"
+                    id="loginPassword"
+                    placeholder="Digite sua senha"
+                    required
+                >
+
+
+                <button
+                    type="submit"
+                    class="primary full"
+                >
+                    Entrar
+                </button>
+
+            </form>
+
+
+            <div
+                id="loginError"
+                class="error"
+            ></div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         APLICAÇÃO
+    ========================== -->
+
+    <div
+        id="app"
+        class="app hidden"
+    >
+
+
+        <!-- =========================
+             MENU LATERAL
+        ========================== -->
+
+        <aside class="sidebar">
+
+
+            <div class="brand">
+
+                <div class="brand-icon">
+                    O
+                </div>
+
+
+                <div>
+
+                    <strong>
+                        Ouvidoria
+                    </strong>
+
+                    <span>
+                        Municipal
+                    </span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- MENU -->
+
+            <nav class="sidebar-menu">
+
+
+                <button
+                    class="nav-item active"
+                    data-page="dashboard"
+                >
+                    ▦ Dashboard
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="atendimentos"
+                >
+                    ▱ Atendimentos
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="cgm"
+                >
+                    ♙ Cadastro de Munícipes
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="ouvidoria"
+                >
+                    ✦ Ouvidoria + IA
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="carta"
+                >
+                    ▤ Carta de Serviços
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="campo"
+                >
+                    ⌖ Campo
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="mapa"
+                >
+                    ⌖ Mapa
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="relatorios"
+                >
+                    ▥ BI / Relatórios
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="usuarios"
+                >
+                    ♙ Usuários
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="secretarias"
+                >
+                    ▣ Secretarias
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="whatsapp"
+                >
+                    ◉ WhatsApp
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="configuracoes"
+                >
+                    ⚙ Configurações
+                </button>
+
+
+                <button
+                    class="nav-item"
+                    data-page="integracoes"
+                >
+                    ⌘ Integrações
+                </button>
+
+
+            </nav>
+
+
+
+            <!-- USUÁRIO LOGADO -->
+
+            <div class="sidebar-user">
+
+
+                <div
+                    id="userAvatar"
+                    class="avatar"
+                >
+                    R
+                </div>
+
+
+                <div class="user-info">
+
+                    <strong id="userName">
+                        Roberth
+                    </strong>
+
+                    <small id="userRole">
+                        Administrador
+                    </small>
+
+                </div>
+
+
+                <button
+                    id="logoutBtn"
+                    class="logout"
+                    title="Sair"
+                >
+                    ↪
+                </button>
+
+
+            </div>
+
+
+        </aside>
+
+
+
+        <!-- =========================
+             CONTEÚDO PRINCIPAL
+        ========================== -->
+
+        <main class="main-content">
+
+
+            <!-- HEADER -->
+
+            <header class="topbar">
+
+
+                <div>
+
+                    <small>
+                        SISTEMA MUNICIPAL
+                    </small>
+
+                    <h1 id="pageTitle">
+                        Dashboard
+                    </h1>
+
+                </div>
+
+
+                <div class="topbar-actions">
+
+                    <span class="api-status">
+                        ● Sistema online
+                    </span>
+
+
+                    <button
+                        id="newTicketBtn"
+                        class="primary"
+                    >
+                        + Novo ticket
+                    </button>
+
+                </div>
+
+
+            </header>
+
+
+
+            <!-- =========================
+                 DASHBOARD
+            ========================== -->
+
+            <section
+                id="dashboard"
+                class="page active"
+            >
+
+
+                <div class="welcome">
+
+                    <h2 id="welcomeTitle">
+                        Olá, Roberth! 👋
+                    </h2>
+
+                    <p>
+                        Acompanhe os atendimentos e manifestações do município.
+                    </p>
+
+                </div>
+
+
+
+                <!-- INDICADORES -->
+
+                <div class="stats">
+
+
+                    <div class="stat-card">
+
+                        <strong id="statPendentes">
+                            0
+                        </strong>
+
+                        <span>
+                            Pendentes
+                        </span>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <strong id="statAtendimento">
+                            0
+                        </strong>
+
+                        <span>
+                            Em atendimento
+                        </span>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <strong id="statSla">
+                            0
+                        </strong>
+
+                        <span>
+                            SLA estourado
+                        </span>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <strong id="statResolvidos">
+                            0
+                        </strong>
+
+                        <span>
+                            Resolvidos
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- TICKETS RECENTES -->
+
+                <div class="panel">
+
+
+                    <div class="panel-header">
+
+
+                        <div>
+
+                            <h3>
+                                Atendimentos recentes
+                            </h3>
+
+                            <span>
+                                Últimos registros
+                            </span>
+
+                        </div>
+
+
+                        <button
+                            onclick="go('atendimentos')"
+                        >
+                            Ver todos →
+                        </button>
+
+
+                    </div>
+
+
+                    <div id="recentTickets">
+
+                        <div class="empty">
+                            Nenhum atendimento encontrado.
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =========================
+                 ATENDIMENTOS
+            ========================== -->
+
+            <section
+                id="atendimentos"
+                class="page"
+            >
+
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h2>
+                            Atendimentos
+                        </h2>
+
+                        <p>
+                            Central de tickets e manifestações.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="filters">
+
+
+                    <input
+                        type="text"
+                        id="ticketSearch"
+                        placeholder="Pesquisar atendimento..."
+                    >
+
+
+                    <select id="ticketStatus">
+
+                        <option value="">
+                            Todos os status
+                        </option>
+
+                        <option value="Pendente">
+                            Pendente
+                        </option>
+
+                        <option value="Em atendimento">
+                            Em atendimento
+                        </option>
+
+                        <option value="Resolvido">
+                            Resolvido
+                        </option>
+
+                        <option value="SLA estourado">
+                            SLA estourado
+                        </option>
+
+                    </select>
+
+
+                </div>
+
+
+                <div class="panel">
+
+                    <div id="ticketsTable">
+
+                        <div class="empty">
+                            Nenhum ticket encontrado.
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =========================
+                 CGM
+            ========================== -->
+
+            <section
+                id="cgm"
+                class="page"
+            >
+
+
+                <div class="section-heading">
+
+
+                    <div>
+
+                        <h2>
+                            Cadastro Geral de Munícipes
+                        </h2>
+
+                        <p>
+                            Identificação do cidadão através de CPF e data de nascimento.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- CONSULTA + CADASTRO -->
+
+                <div class="two-columns">
+
+
+                    <!-- =========================
+                         CONSULTAR MUNÍCIPE
+                    ========================== -->
+
+                    <div class="panel">
+
+
+                        <h3>
+                            Consultar munícipe
+                        </h3>
+
+
+                        <label for="cpf">
+                            CPF
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="cpf"
+                            placeholder="000.000.000-00"
+                            maxlength="14"
+                        >
+
+
+                        <label for="birthDate">
+                            Data de nascimento
+                        </label>
+
+
+                        <input
+                            type="date"
+                            id="birthDate"
+                        >
+
+
+                        <button
+                            class="primary"
+                            id="searchCitizenBtn"
+                        >
+                            Consultar
+                        </button>
+
+
+                        <div id="cgmResult"></div>
+
+
+                    </div>
+
+
+
+                    <!-- =========================
+                         CADASTRAR MUNÍCIPE
+                    ========================== -->
+
+                    <div class="panel">
+
+
+                        <h3>
+                            Cadastrar munícipe
+                        </h3>
+
+
+                        <p>
+                            Cadastre um novo cidadão no sistema municipal.
+                        </p>
+
+
+                        <label for="registerCpf">
+                            CPF
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="registerCpf"
+                            placeholder="000.000.000-00"
+                            maxlength="14"
+                        >
+
+
+                        <label for="registerBirthDate">
+                            Data de nascimento
+                        </label>
+
+
+                        <input
+                            type="date"
+                            id="registerBirthDate"
+                        >
+
+
+                        <label for="registerName">
+                            Nome completo
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="registerName"
+                            placeholder="Nome completo"
+                        >
+
+
+                        <label for="registerPhone">
+                            Telefone
+                        </label>
+
+
+                        <input
+                            type="tel"
+                            id="registerPhone"
+                            placeholder="(00) 00000-0000"
+                            maxlength="15"
+                        >
+
+
+                        <label for="registerEmail">
+                            E-mail
+                        </label>
+
+
+                        <input
+                            type="email"
+                            id="registerEmail"
+                            placeholder="email@exemplo.com"
+                        >
+
+
+                        <label for="registerAddress">
+                            Endereço
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="registerAddress"
+                            placeholder="Rua, número, bairro..."
+                        >
+
+
+                        <button
+                            class="primary"
+                            id="registerCitizenBtn"
+                        >
+                            Cadastrar munícipe
+                        </button>
+
+
+                        <div id="registerCitizenResult"></div>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- =========================
+                     PERFIL DO MUNÍCIPE
+                ========================== -->
+
+                <div
+                    class="panel"
+                    id="citizenProfile"
+                >
+
+
+                    <div class="empty">
+
+
+                        <h3>
+                            Nenhum munícipe selecionado
+                        </h3>
+
+
+                        <p>
+                            Consulte um CPF para visualizar o cadastro.
+                        </p>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =========================
+                 OUVIDORIA + IA
+            ========================== -->
+
+            <section
+                id="ouvidoria"
+                class="page"
+            >
+
+
+                <div class="section-heading">
+
+
+                    <div>
+
+                        <h2>
+                            Ouvidoria + IA
+                        </h2>
+
+                        <p>
+                            Entendimento e encaminhamento da manifestação do cidadão.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="two-columns">
+
+
+                    <div class="panel">
+
+
+                        <label for="manifestCpf">
+                            CPF do munícipe
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="manifestCpf"
+                            placeholder="000.000.000-00"
+                        >
+
+
+                        <label for="manifestation">
+                            O que aconteceu?
+                        </label>
+
+
+                        <textarea
+                            id="manifestation"
+                            placeholder="Conte o problema com suas próprias palavras..."
+                        ></textarea>
+
+
+                        <div class="examples">
+
+
+                            <button
+                                onclick="setExample('Tem um poste apagado na minha rua há uma semana.')"
+                            >
+                                Poste apagado
+                            </button>
+
+
+                            <button
+                                onclick="setExample('A escola do meu filho está com o banheiro quebrado.')"
+                            >
+                                Problema na escola
+                            </button>
+
+
+                            <button
+                                onclick="setExample('Estou esperando meu medicamento e ainda não recebi.')"
+                            >
+                                Medicamento
+                            </button>
+
+
+                            <button
+                                onclick="setExample('Tem um buraco enorme na rua e quase aconteceu um acidente.')"
+                            >
+                                Buraco na rua
+                            </button>
+
+
+                        </div>
+
+
+                        <button
+                            class="primary full"
+                            id="analyzeBtn"
+                        >
+                            ✦ Analisar manifestação
+                        </button>
+
+
+                    </div>
+
+
+
+                    <div
+                        class="panel"
+                        id="aiResult"
+                    >
+
+
+                        <div class="empty">
+
+                            <h3>
+                                Aguardando manifestação
+                            </h3>
+
+                            <p>
+                                A análise aparecerá aqui.
+                            </p>
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =========================
+                 NOVO TICKET
+            ========================== -->
+
+            <section
+                id="novoTicket"
+                class="page"
+            >
+
+
+                <div class="section-heading">
+
+
+                    <div>
+
+                        <h2>
+                            Novo ticket
+                        </h2>
+
+                        <p>
+                            Criar uma nova solicitação.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="panel form-panel">
+
+
+                    <label for="ticketCitizen">
+                        Munícipe
+                    </label>
+
+
+                    <input
+                        id="ticketCitizen"
+                        type="text"
+                    >
+
+
+                    <label for="ticketSubject">
+                        Assunto
+                    </label>
+
+
+                    <input
+                        id="ticketSubject"
+                        type="text"
+                    >
+
+
+                    <label for="ticketDescription">
+                        Descrição
+                    </label>
+
+
+                    <textarea
+                        id="ticketDescription"
+                    ></textarea>
+
+
+                    <label for="ticketDepartment">
+                        Secretaria
+                    </label>
+
+
+                    <select id="ticketDepartment">
+
+                        <option>
+                            Serviços Públicos
+                        </option>
+
+                        <option>
+                            Obras
+                        </option>
+
+                        <option>
+                            Educação
+                        </option>
+
+                        <option>
+                            Saúde
+                        </option>
+
+                        <option>
+                            Assistência Social
+                        </option>
+
+                    </select>
+
+
+                    <label for="ticketPriority">
+                        Prioridade
+                    </label>
+
+
+                    <select id="ticketPriority">
+
+                        <option>
+                            Baixa
+                        </option>
+
+                        <option selected>
+                            Normal
+                        </option>
+
+                        <option>
+                            Alta
+                        </option>
+
+                        <option>
+                            Urgente
+                        </option>
+
+                    </select>
+
+
+                    <button
+                        class="primary"
+                        id="createTicketBtn"
+                    >
+                        Criar ticket
+                    </button>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =========================
+                 CARTA DE SERVIÇOS
+            ========================== -->
+
+            <section
+                id="carta"
+                class="page"
+            >
+
+
+                <div class="section-heading">
+
+                    <h2>
+                        Carta de Serviços
+                    </h2>
+
+                </div>
+
+
+                <div class="cards">
+
+
+                    <div class="panel">
+
+                        <h3>
+                            Iluminação pública
+                        </h3>
+
+                        <p>
+                            Solicitação de manutenção.
+                        </p>
+
+                    </div>
+
+
+                    <div class="panel">
+
+                        <h3>
+                            Matrícula escolar
+                        </h3>
+
+                        <p>
+                            Orientações para matrícula.
+                        </p>
+
+                    </div>
+
+
+                    <div class="panel">
+
+                        <h3>
+                            Atendimento em UBS
+                        </h3>
+
+                        <p>
+                            Informações sobre serviços de saúde.
+                        </p>
+
+                    </div>
+
+
+                    <div class="panel">
+
+                        <h3>
+                            Manutenção viária
+                        </h3>
+
+                        <p>
+                            Solicitação de reparos em vias.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =========================
+                 CAMPO
+            ========================== -->
+
+            <section
+                id="campo"
+                class="page"
+            >
+
+
+                <div class="panel">
+
+                    <h2>
+                        Campo
+                    </h2>
+
+                    <p>
+                        Ordens de serviço e equipes externas.
+                    </p>
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =========================
+                 MAPA
+            ========================== -->
+
+            <section
+                id="mapa"
+                class="page"
+            >
+
+
+                <div class="panel">
+
+                    <h2>
+                        Mapa
+                    </h2>
+
+
+                    <div class="map-placeholder">
+                        Mapa municipal
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =========================
+                 RELATÓRIOS
+            ========================== -->
+
+            <section
+                id="relatorios"
+                class="page"
+            >
+
+
+                <div class="panel">
+
+                    <h2>
+                        BI / Relatórios
+                    </h2>
+
+
+                    <div class="stats">
+
+
+                        <div class="stat-card">
+
+                            <strong id="reportTotal">
+                                0
+                            </strong>
+
+                            <span>
+                                Total de tickets
+                            </span>
+
+                        </div>
+
+
+                        <div class="stat-card">
+
+                            <strong id="reportResolved">
+                                0
+                            </strong>
+
+                            <span>
+                                Tickets resolvidos
+                            </span>
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =========================
+                 USUÁRIOS
+            ========================== -->
+
+            <section
+                id="usuarios"
+                class="page"
+            >
+
+
+                <div class="panel">
+
+                    <h2>
+                        Usuários
+                    </h2>
+
+                    <p>
+                        Usuários e permissões do sistema.
+                    </p>
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =========================
+                 SECRETARIAS
+            ========================== -->
+
+            <section
+                id="secretarias"
+                class="page"
+            >
+
+
+                <div class="section-heading">
+
+                    <h2>
+                        Secretarias
+                    </h2>
+
+                </div>
+
+
+                <div class="cards">
+
+
+                    <div class="panel">
+                        Obras
+                    </div>
+
+
+                    <div class="panel">
+                        Serviços Públicos
+                    </div>
+
+
+                    <div class="panel">
+                        Educação
+                    </div>
+
+
+                    <div class="panel">
+                        Saúde
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =========================
+                 WHATSAPP
+            ========================== -->
+
+            <section
+                id="whatsapp"
+                class="page"
+            >
+
+
+                <div class="panel">
+
+                    <h2>
+                        WhatsApp
+                    </h2>
+
+                    <p>
+                        Integração com atendimento via WhatsApp.
+                    </p>
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =========================
+                 CONFIGURAÇÕES
+            ========================== -->
+
+            <section
+                id="configuracoes"
+                class="page"
+            >
+
+
+                <div class="panel">
+
+                    <h2>
+                        Configurações
+                    </h2>
+
+                    <p>
+                        Configurações gerais do sistema.
+                    </p>
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- =========================
+                 INTEGRAÇÕES
+            ========================== -->
+
+            <section
+                id="integracoes"
+                class="page"
+            >
+
+
+                <div class="panel">
+
+                    <h2>
+                        Integrações
+                    </h2>
+
+                    <p>
+                        APIs, IA, WhatsApp e outros serviços.
+                    </p>
+
+                </div>
+
+
+            </section>
+
+
+        </main>
+
+
+    </div>
+
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================== -->
+
+    <script src="script.js"></script>
+
+    <script src="app.js"></script>
+
+
+</body>
+
+</html>
