@@ -1,94 +1,151 @@
-# GCM — Ouvidoria Municipal
+# 🏛️ CGM — Cadastro Geral de Munícipes e Ouvidoria Municipal
 
-Sistema Municipal de Cadastro Geral de Munícipes e Ouvidoria.
+**Sistema de gestão de cadastros, manifestações e atendimentos municipais.**
 
-## 📋 Sobre o projeto
+O CGM é um sistema desenvolvido com a proposta de centralizar informações de munícipes e organizar os processos de atendimento da Ouvidoria Municipal.
 
-O GCM — Ouvidoria Municipal é um protótipo de sistema voltado à centralização e organização das informações relacionadas aos munícipes e aos atendimentos realizados pela Ouvidoria Municipal.
+A plataforma busca integrar cadastro de cidadãos, abertura de solicitações, gerenciamento de protocolos e encaminhamento de demandas entre diferentes secretarias municipais, proporcionando maior organização, rastreabilidade e eficiência nos atendimentos.
 
-A proposta é disponibilizar uma estrutura integrada para cadastro de munícipes, abertura e acompanhamento de tickets, encaminhamento para secretarias e controle do ciclo de atendimento.
-
-O projeto encontra-se em desenvolvimento e está sendo construído de forma incremental, com foco inicial na criação da base funcional do sistema.
+O projeto utiliza conceitos de Engenharia de Software, desenvolvimento web, gerenciamento de bancos de dados e controle de acesso, com evolução incremental de funcionalidades.
 
 ---
 
-## 🎯 Objetivos
+## 🎯 Objetivos do projeto
 
-- Centralizar informações dos munícipes.
-- Permitir a identificação dos munícipes por meio do CGM.
-- Organizar solicitações e manifestações da população.
-- Registrar atendimentos por meio de tickets.
-- Encaminhar solicitações para as secretarias responsáveis.
-- Controlar prioridades e status dos atendimentos.
-- Registrar o histórico de alterações dos tickets.
-- Disponibilizar informações para acompanhamento por meio de um dashboard.
-- Criar uma base preparada para futuras integrações e funcionalidades de inteligência artificial.
+- Centralizar informações cadastrais dos munícipes.
+- Disponibilizar um identificador único para cada cidadão.
+- Organizar manifestações, solicitações e atendimentos.
+- Gerenciar protocolos e tickets de atendimento.
+- Encaminhar demandas às secretarias responsáveis.
+- Controlar prioridades e etapas de atendimento.
+- Manter o histórico de movimentações e alterações.
+- Disponibilizar indicadores para acompanhamento da gestão.
+- Preparar a estrutura para futuras integrações e recursos de Inteligência Artificial.
 
 ---
 
-## 🚧 Funcionalidades atuais
+## 🚀 Funcionalidades implementadas no protótipo
 
-### 🔐 Autenticação
+### 🔐 Autenticação e controle de acesso
 
-- Login de usuários.
+- Autenticação de usuários.
 - Identificação do usuário autenticado.
-- Controle inicial de perfil.
-- Sessão do usuário durante a utilização do sistema.
+- Controle inicial de perfis de acesso.
+- Gerenciamento de sessão durante a utilização do sistema.
 
-### 👤 Cadastro Geral de Munícipes
+### 👥 Cadastro Geral de Munícipes
 
-- Cadastro de munícipes.
+- Cadastro e consulta de munícipes.
 - Geração de identificador CGM.
-- Registro de CPF.
-- Registro de data de nascimento.
-- Nome.
-- Telefone.
-- E-mail.
-- Endereço.
-- Consulta de munícipes.
+- Organização de informações cadastrais.
+- Registro de dados de contato.
+- Organização de informações de endereço.
+- Associação de munícipes aos atendimentos.
 
-### 🎫 Tickets / Atendimentos
+### 🎫 Gestão de protocolos e atendimentos
 
-- Criação de tickets.
-- Geração automática de protocolo.
-- Associação do ticket ao munícipe.
-- Registro de assunto e descrição.
-- Definição da secretaria responsável.
-- Definição da equipe.
-- Definição da prioridade.
-- Controle do status do atendimento.
-- Cálculo/registro de SLA.
-- Registro do histórico de alterações.
+- Abertura de novos atendimentos.
+- Geração automática de protocolos.
+- Associação de solicitações aos respectivos munícipes.
+- Registro de assuntos e descrições.
+- Encaminhamento para secretarias responsáveis.
+- Organização por equipes.
+- Definição de prioridades.
+- Acompanhamento do status dos atendimentos.
+- Registro e acompanhamento de prazos (SLA).
+- Histórico de movimentações dos protocolos.
 
-### 📊 Dashboard
+### 📊 Dashboard e indicadores
 
-- Visualização de atendimentos.
-- Quantidade de tickets por situação.
-- Atendimentos recentes.
-- Indicadores gerais do sistema.
+- Visão geral dos atendimentos.
+- Indicadores de protocolos por situação.
+- Visualização de atendimentos recentes.
+- Organização de informações para acompanhamento administrativo.
 
 ---
 
-## 🏗️ Arquitetura atual
+## 🏗️ Arquitetura e tecnologias
 
-O protótipo utiliza uma arquitetura simples composta por frontend, backend e banco de dados.
+O protótipo utiliza uma arquitetura organizada em três camadas principais, separando a interface de usuário, a lógica de aplicação e a persistência dos dados.
 
 ```text
-┌─────────────────────────┐
-│        Frontend         │
-│    HTML / CSS / JS      │
-└────────────┬────────────┘
-             │
-             │ HTTP / API
-             ▼
-┌─────────────────────────┐
-│         Backend         │
-│         Python          │
-└────────────┬────────────┘
-             │
-             │ SQLite
-             ▼
-┌─────────────────────────┐
-│      Banco de Dados     │
-│         SQLite          │
-└─────────────────────────┘
+┌─────────────────────────────┐
+│          FRONTEND           │
+│                             │
+│      HTML / CSS / JS        │
+└──────────────┬──────────────┘
+               │
+               │ Comunicação HTTP / API
+               ▼
+┌─────────────────────────────┐
+│           BACKEND           │
+│                             │
+│           Python            │
+│                             │
+│   Regras de negócio e       │
+│   processamento de dados    │
+└──────────────┬──────────────┘
+               │
+               │ Persistência
+               ▼
+┌─────────────────────────────┐
+│        BANCO DE DADOS       │
+│                             │
+│            SQLite           │
+└─────────────────────────────┘
+```
+
+### Tecnologias utilizadas
+
+- **Python:** desenvolvimento da lógica de aplicação.
+- **HTML5:** estruturação das interfaces.
+- **CSS3:** estilização e apresentação visual.
+- **JavaScript:** interatividade e funcionalidades da interface.
+- **SQLite:** armazenamento e gerenciamento de dados.
+- **HTTP / APIs:** comunicação entre as camadas da aplicação.
+
+---
+
+## 🔒 Segurança e privacidade
+
+A segurança e a proteção das informações são aspectos importantes para um sistema de gestão municipal.
+
+O projeto contempla conceitos de:
+
+- Autenticação de usuários.
+- Controle de permissões.
+- Organização de acessos por perfil.
+- Proteção de informações cadastrais.
+- Rastreabilidade das movimentações dos atendimentos.
+
+A publicação deste repositório deve utilizar exclusivamente código e materiais autorizados para divulgação, sem dados pessoais ou informações internas da administração municipal.
+
+---
+
+## 🔮 Evolução e possibilidades futuras
+
+O projeto possui possibilidades de expansão, incluindo:
+
+- 🔐 Aprimoramento da autenticação e dos mecanismos de segurança.
+- 📱 Evolução para uma experiência mobile e PWA.
+- 📄 Geração de documentos e comprovantes de protocolo.
+- 🔎 Consulta e acompanhamento de solicitações.
+- 📅 Módulo de agendamentos.
+- 📈 Ampliação dos dashboards e indicadores gerenciais.
+- 🤖 Inteligência Artificial para classificação e encaminhamento de manifestações.
+- ⭐ Avaliação da qualidade dos atendimentos.
+- 🔔 Notificações e alertas de prazos.
+
+---
+
+## 👨‍💻 Desenvolvimento
+
+Projeto desenvolvido no contexto de experiência prática em Engenharia de Software, envolvendo análise de requisitos, desenvolvimento web, modelagem de dados, implementação de funcionalidades e evolução de sistemas.
+
+**Desenvolvimento:** Roberth Serrazine
+
+**Área:** Engenharia de Software | Desenvolvimento Web | Sistemas de Informação
+
+---
+
+*Tecnologia aplicada à gestão pública, organização de informações e melhoria dos serviços ao cidadão.*
